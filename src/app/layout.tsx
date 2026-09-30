@@ -10,7 +10,8 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'Saqib Hussain',
-  description: 'A student and backend developer based on Bangalore, India',
+  description:
+    'Cloud engineer building developer tools, real-time products, and the occasional questionable side project.',
 };
 
 export default function RootLayout({

@@ -1,39 +1,52 @@
 export type IconNameType = 'pull-request' | 'video' | 'github';
 
-interface ILink {
+export interface IProject {
   name: string;
-  href: string;
+  description: string;
+  href?: string;
+  linkLabel?: string;
+  tags: string[];
   icon?: IconNameType;
-  iconClass?: string;
-  hidden?: true;
+  private?: boolean;
 }
 
-export const links: Array<ILink> = [
+export const projects: IProject[] = [
   {
-    name: 'Classic and deep learning models for earthquake prediction',
-    href: 'https://github.com/saqib40/Earthquake-Prediction/tree/containerizing',
+    name: 'Nayaab',
+    description:
+      'A real-time social events app for discovering, hosting, and talking about local meetups in Bangalore.',
+    href: 'https://nayaab.app/',
+    linkLabel: 'Visit nayaab.app',
+    tags: ['React Native', 'PostGIS', 'Socket.IO', 'AWS'],
+    private: true,
+  },
+  {
+    name: 'Doraemon',
+    description:
+      'A CI blast-radius tool that maps imports and runs only the tests affected by a change. Less waiting, more shipping.',
+    href: 'https://doraemon.nayaab.app/',
+    linkLabel: 'See it live',
+    tags: ['TypeScript', 'Neo4j', 'GitHub Actions', 'ASTs'],
+    private: true,
+  },
+  {
+    name: 'Tiya',
+    description:
+      'A local, free LaTeX editor with live PDF preview and installers for Windows, macOS, and Linux.',
+    href: 'https://github.com/saqib40/tiya',
+    linkLabel: 'View source and downloads',
+    tags: ['Tauri', 'Rust', 'React', 'LaTeX'],
     icon: 'github',
   },
   {
-    name: 'Web RTC without stun server',
-    href: 'https://github.com/saqib40/Maina',
+    name: 'Fanne Khan',
+    description:
+      'A local prompt-to-motion-video experiment built around structured generation and trusted render components.',
+    href: 'https://github.com/saqib40/fanne-khan',
+    linkLabel: 'Follow the experiment',
+    tags: ['Remotion', 'Three.js', 'Local AI', 'TypeScript'],
     icon: 'github',
   },
-  {
-    name: 'Optimising inefficinet CI pipelines',
-    href: 'https://github.com/saqib40/doraemon',
-    icon: 'github',
-  },
-  {
-    name: 'Readme Formatter for beautiful markdown',
-    href: 'https://github.com/saqib40/readme-formatter',
-    icon: 'github',
-  },
-  {
-    name: 'Old take-u-forward with github links attached',
-    href: 'https://github.com/saqib40/old-tuf',
-    icon: 'github',
-  }
 ];
 
 interface WorkExperience {
@@ -45,8 +58,14 @@ interface WorkExperience {
 
 export const experiences: WorkExperience[] = [
   {
-    startDate: 'July 2025',
+    startDate: 'August 2026',
     endDate: 'Present',
+    company: 'Waters Corporation',
+    position: 'Associate Software Engineer - Cloud',
+  },
+  {
+    startDate: 'July 2025',
+    endDate: 'July 2026',
     company: 'Waters Corporation',
     position: 'Software Engineer Intern',
   }

@@ -9,7 +9,7 @@ function Introduction() {
           Saqib Hussain
         </h1>
         <p className="text-zinc-600 dark:text-zinc-500">
-          I write jokes, fiction, and code.
+          Cloud engineer by day. I write jokes, fiction, and code.
         </p>
       </div>
       <div>

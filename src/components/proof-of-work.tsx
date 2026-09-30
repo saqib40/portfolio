@@ -1,8 +1,8 @@
-import { IconNameType, links } from '@/data';
-import PullRequestIcon from './icons/pull-request-icon';
+import { IconNameType, projects } from '@/data';
 import GithubLogoIcon from './icons/github-logo-icon';
 import CoffeeIcon from './icons/coffee-icon';
 import GithubCalender from './github-calender';
+import { ExternalLink, LockKeyhole } from 'lucide-react';
 
 function ProofOfWork() {
   return (
@@ -11,10 +11,9 @@ function ProofOfWork() {
         Proof of Work
       </h2>
       <p className="text-gray-600 dark:text-gray-400 mb-4">
-        Some of the work I have done so far in public
+        A few things I have spent an unreasonable amount of time on
       </p>
       <GithubCalender />
-      {/* TODO: Add a nice table or such design */}
       <ProofOfWorkList />
     </div>
   );
@@ -22,8 +21,6 @@ function ProofOfWork() {
 
 function getIconFromName(name?: IconNameType) {
   switch (name) {
-    case 'pull-request':
-      return <PullRequestIcon />;
     case 'github':
       return <GithubLogoIcon />;
     case 'video':
@@ -35,25 +32,61 @@ function getIconFromName(name?: IconNameType) {
 
 function ProofOfWorkList() {
   return (
-    <div className="flex flex-col w-full">
-      {links
-        .filter((el) => !el?.hidden)
-        .map((el) => {
-          const icon = getIconFromName(el?.icon);
+    <div className="flex flex-col w-full gap-y-3">
+      {projects.map((project) => {
+          const icon = getIconFromName(project.icon);
+          const content = (
+            <>
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  {icon}
+                  <h3 className="font-bold">{project.name}</h3>
+                </div>
+                {project.href && (
+                  <ExternalLink className="w-4 h-4 shrink-0 text-gray-400 transition-colors group-hover:text-black dark:group-hover:text-white" />
+                )}
+              </div>
+              <p className="text-sm leading-6 text-gray-600 dark:text-gray-400">
+                {project.description}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-500">
+                {project.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+                {project.private && (
+                  <span className="flex items-center gap-1">
+                    <LockKeyhole className="w-3 h-3" /> Private source
+                  </span>
+                )}
+              </div>
+              {project.linkLabel && (
+                <span className="text-xs font-medium text-gray-600 underline decoration-dotted underline-offset-4 dark:text-gray-400">
+                  {project.linkLabel}
+                </span>
+              )}
+            </>
+          );
+
+          if (!project.href) {
+          return (
+            <div
+              key={project.name}
+              className="flex w-full flex-col gap-2 rounded-md border-2 border-zinc-100 px-3 py-3 dark:border-zinc-800"
+            >
+              {content}
+            </div>
+          );
+          }
 
           return (
             <a
-              key={el?.href}
-              href={el?.href}
-              target="__blank"
-              className="dark:hover:bg-zinc-800 dark:border-zinc-800 border-2 border-zinc-800 rounded-md py-2 w-full mb-4 hover:bg-gray-50 flex flex-row items-center space-x-2 px-2"
+              key={project.name}
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex w-full flex-col gap-2 rounded-md border-2 border-zinc-100 px-3 py-3 transition-colors hover:border-zinc-200 hover:bg-gray-50 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/70"
             >
-              {icon}
-              {/* <el.icon className={clsx('h-5 w-5', el?.iconClass)} /> */}
-              <span
-                className="font-bold"
-                dangerouslySetInnerHTML={{ __html: el?.name }}
-              />
+              {content}
             </a>
           );
         })}
