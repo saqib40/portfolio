@@ -2,7 +2,7 @@ import { IProject, IconNameType, projects } from '@/data';
 import GithubLogoIcon from './icons/github-logo-icon';
 import CoffeeIcon from './icons/coffee-icon';
 import GithubCalender from './github-calender';
-import { ArrowUpRight, LockKeyhole } from 'lucide-react';
+import { ArrowUpRight, LockKeyhole, Play } from 'lucide-react';
 
 function ProofOfWork() {
   return (
@@ -40,14 +40,27 @@ function ProjectCard({
   compact?: boolean;
 }) {
   const icon = getIconFromName(project.icon);
-  const content = (
-    <>
+  const hasFooterLinks = project.demoHref || (!compact && project.linkLabel);
+
+  return (
+    <div className="group flex w-full flex-col gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 px-4 py-3.5 transition-all hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/70">
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           {icon}
-          <h3 className="font-medium text-[15px] tracking-tight text-zinc-950 dark:text-zinc-50">
-            {project.name}
-          </h3>
+          {project.href ? (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[15px] tracking-tight text-zinc-950 dark:text-zinc-50 hover:underline decoration-zinc-400 underline-offset-4"
+            >
+              {project.name}
+            </a>
+          ) : (
+            <h3 className="font-medium text-[15px] tracking-tight text-zinc-950 dark:text-zinc-50">
+              {project.name}
+            </h3>
+          )}
           {project.meta && (
             <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 px-1.5 py-0.5 rounded">
               {project.meta}
@@ -55,7 +68,15 @@ function ProjectCard({
           )}
         </div>
         {project.href && (
-          <ArrowUpRight className="w-4 h-4 shrink-0 text-zinc-400 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-900 dark:group-hover:text-zinc-100" />
+          <a
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${project.name}`}
+            className="text-zinc-400 transition-all hover:translate-x-0.5 hover:-translate-y-0.5 hover:text-zinc-900 dark:hover:text-zinc-100"
+          >
+            <ArrowUpRight className="w-4 h-4 shrink-0" />
+          </a>
         )}
       </div>
       <p className="text-[13.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -76,30 +97,32 @@ function ProjectCard({
           </span>
         )}
       </div>
-      {!compact && project.linkLabel && (
-        <span className="pt-0.5 text-xs text-zinc-500 dark:text-zinc-400 underline decoration-zinc-300 dark:decoration-zinc-700 decoration-dotted underline-offset-4 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors">
-          {project.linkLabel}
-        </span>
+      {hasFooterLinks && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-0.5 font-mono text-[11px]">
+          {project.demoHref && (
+            <a
+              href={project.demoHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-zinc-900 dark:text-zinc-100 underline decoration-zinc-400/70 dark:decoration-zinc-600 decoration-dotted underline-offset-4 hover:decoration-zinc-900 dark:hover:decoration-zinc-100 transition-colors"
+            >
+              <Play className="w-3 h-3 fill-current" />
+              {project.demoLabel ?? 'Watch demo'}
+            </a>
+          )}
+          {!compact && project.href && project.linkLabel && (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-500 dark:text-zinc-400 underline decoration-zinc-300 dark:decoration-zinc-700 decoration-dotted underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+            >
+              {project.linkLabel}
+            </a>
+          )}
+        </div>
       )}
-    </>
-  );
-
-  const className =
-    'group flex w-full flex-col gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 px-4 py-3.5 transition-all hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/70';
-
-  if (!project.href) {
-    return <div className={className}>{content}</div>;
-  }
-
-  return (
-    <a
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-    >
-      {content}
-    </a>
+    </div>
   );
 }
 
