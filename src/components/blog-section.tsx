@@ -1,25 +1,26 @@
 import BookIcon from './icons/book-icon';
 import { mediumPosts, type MediumPost } from '@/data/medium-posts';
+import { ArrowUpRight } from 'lucide-react';
 
-// Blog card component for Medium posts
 function BlogCard({ post }: { post: MediumPost }) {
   return (
     <a
       href={post.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group dark:hover:bg-zinc-800/70 dark:border-zinc-800 border-2 border-zinc-100 hover:border-zinc-200 dark:hover:border-zinc-700 rounded-md py-3 w-full hover:bg-gray-50 transition-all duration-200 flex flex-col px-3"
+      className="group flex items-center justify-between gap-3 rounded-lg border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 px-4 py-3 transition-all hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/70"
     >
-      <div className="flex flex-row items-center gap-2">
-        <BookIcon className="text-gray-600 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors" />
-        <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 flex-1">
-          <span className="font-bold group-hover:text-black dark:group-hover:text-white">
-            {post.title}
-          </span>
-          <span className="text-sm text-gray-500 dark:text-gray-500 italic">
-            {post.publishedDate}
-          </span>
-        </div>
+      <div className="flex items-center gap-2.5 min-w-0">
+        <BookIcon className="shrink-0 text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors" />
+        <span className="font-medium text-sm text-zinc-900 dark:text-zinc-100 truncate">
+          {post.title}
+        </span>
+      </div>
+      <div className="flex items-center gap-2 shrink-0">
+        <span className="font-mono text-[11px] text-zinc-500 hidden sm:inline">
+          {post.publishedDate}
+        </span>
+        <ArrowUpRight className="w-4 h-4 text-zinc-400 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-900 dark:group-hover:text-zinc-100" />
       </div>
     </a>
   );
@@ -27,38 +28,38 @@ function BlogCard({ post }: { post: MediumPost }) {
 
 function BlogSection() {
   return (
-    <section className="flex flex-col gap-y-2 text-black dark:text-white w-full">
-      <div className="mb-2">
-        <h2 className="font-bold text-2xl md:text-4xl tracking-tight">Blogs</h2>
-        <p className="text-gray-600 dark:text-gray-400 mt-1">
+    <section className="flex flex-col gap-y-4 text-zinc-900 dark:text-zinc-100 w-full">
+      <div className="space-y-1">
+        <h2 className="font-serif text-2xl md:text-3xl font-medium tracking-tight">
+          Blogs
+        </h2>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
           I write comedy sketches sometimes
         </p>
       </div>
 
       {mediumPosts.length > 0 ? (
-        <>
-          <div className="flex flex-col w-full mt-2 gap-y-2">
-            {mediumPosts.map((post, index) => (
-              <BlogCard key={index} post={post} />
-            ))}
-          </div>
+        <div className="flex flex-col w-full gap-y-2.5">
+          {mediumPosts.map((post, index) => (
+            <BlogCard key={index} post={post} />
+          ))}
           <a
             href="https://medium.com/@hussainsakib44"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors mt-2 text-sm underline decoration-dotted underline-offset-4"
+            className="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors pt-1 text-xs font-mono underline decoration-zinc-300 dark:decoration-zinc-700 decoration-dotted underline-offset-4 w-fit"
           >
             View all posts on Medium →
           </a>
-        </>
+        </div>
       ) : (
-        <div className="text-gray-600 dark:text-gray-400 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-md p-6 text-center">
+        <div className="text-zinc-600 dark:text-zinc-400 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg p-6 text-center text-sm">
           Coming soon—check my{' '}
           <a
             href="https://medium.com/@hussainsakib44"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline hover:text-black dark:hover:text-white transition-colors"
+            className="underline hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
           >
             Medium
           </a>{' '}

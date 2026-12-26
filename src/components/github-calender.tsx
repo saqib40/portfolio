@@ -25,11 +25,14 @@ function GithubCalender() {
   }, []);
 
   return (
-    <GitHubCalendar
-      username="saqib40"
-      transformData={processContributions}
-      totalCount={totalCount}
-    />
+    <div className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 p-3.5 overflow-x-auto font-mono">
+      <GitHubCalendar
+        username="saqib40"
+        transformData={processContributions}
+        totalCount={totalCount}
+        fontSize={11}
+      />
+    </div>
   );
 }
 

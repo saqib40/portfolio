@@ -1,17 +1,31 @@
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Geist, JetBrains_Mono, Newsreader } from 'next/font/google';
 import './globals.css';
 import Script from 'next/script';
 import { ViewTransitions } from 'next-view-transitions';
 
-const inter = Inter({ subsets: ['latin'] });
+const geist = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist',
+});
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  variable: '--font-newsreader',
+  style: ['normal', 'italic'],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+});
 
 export const metadata: Metadata = {
   title: 'Saqib Hussain',
   description:
-    'Cloud engineer building developer tools, real-time products, and the occasional questionable side project.',
+    'Cloud & systems engineer in Bengaluru building developer tools, local AI apps, and offline-first products.',
 };
 
 export default function RootLayout({
@@ -21,9 +35,12 @@ export default function RootLayout({
 }>) {
   return (
     <ViewTransitions>
-      <html lang="en" className="bg-white dark:bg-zinc-900">
-        <body className={inter.className}>
-          <main className="bg-white dark:border-zinc-800 border-zinc-200 border-2 dark:bg-zinc-900 min-h-screen max-w-2xl mx-auto my-1 px-4 py-4">
+      <html
+        lang="en"
+        className={`${geist.variable} ${newsreader.variable} ${jetbrainsMono.variable} bg-white dark:bg-zinc-950 antialiased`}
+      >
+        <body className="font-sans text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-950 selection:bg-zinc-200 dark:selection:bg-zinc-800">
+          <main className="min-h-screen max-w-2xl mx-auto px-5 py-10 md:px-6 md:py-14">
             {children}
             <SpeedInsights />
             <Analytics />
@@ -37,7 +54,12 @@ export default function RootLayout({
             })(window, document, "clarity", "script", "nczs4rjeot");
             `}
           </Script>
-          <Script id='ahrefs' src="https://analytics.ahrefs.com/analytics.js" data-key="KrVNPks4a/m70wrtIgrG/g" async></Script>
+          <Script
+            id="ahrefs"
+            src="https://analytics.ahrefs.com/analytics.js"
+            data-key="KrVNPks4a/m70wrtIgrG/g"
+            async
+          ></Script>
         </body>
       </html>
     </ViewTransitions>

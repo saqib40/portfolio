@@ -1,21 +1,23 @@
-import { IconNameType, projects } from '@/data';
+import { IProject, IconNameType, projects } from '@/data';
 import GithubLogoIcon from './icons/github-logo-icon';
 import CoffeeIcon from './icons/coffee-icon';
 import GithubCalender from './github-calender';
-import { ExternalLink, LockKeyhole } from 'lucide-react';
+import { ArrowUpRight, LockKeyhole } from 'lucide-react';
 
 function ProofOfWork() {
   return (
-    <div className="flex flex-col gap-y-4 text-black dark:text-white w-full">
-      <h2 className="font-bold text-2xl md:text-4xl tracking-tight">
-        Proof of Work
-      </h2>
-      <p className="text-gray-600 dark:text-gray-400 mb-4">
-        A few things I have spent an unreasonable amount of time on
-      </p>
+    <section className="flex flex-col gap-y-4 text-zinc-900 dark:text-zinc-100 w-full">
+      <div className="space-y-1">
+        <h2 className="font-serif text-2xl md:text-3xl font-medium tracking-tight">
+          Proof of Work
+        </h2>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          A few things I have spent an unreasonable amount of time on
+        </p>
+      </div>
       <GithubCalender />
       <ProofOfWorkList />
-    </div>
+    </section>
   );
 }
 
@@ -26,70 +28,105 @@ function getIconFromName(name?: IconNameType) {
     case 'video':
       return <CoffeeIcon />;
     default:
-      return <></>;
+      return null;
   }
 }
 
-function ProofOfWorkList() {
+function ProjectCard({
+  project,
+  compact = false,
+}: {
+  project: IProject;
+  compact?: boolean;
+}) {
+  const icon = getIconFromName(project.icon);
+  const content = (
+    <>
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {icon}
+          <h3 className="font-medium text-[15px] tracking-tight text-zinc-950 dark:text-zinc-50">
+            {project.name}
+          </h3>
+          {project.meta && (
+            <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 px-1.5 py-0.5 rounded">
+              {project.meta}
+            </span>
+          )}
+        </div>
+        {project.href && (
+          <ArrowUpRight className="w-4 h-4 shrink-0 text-zinc-400 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-900 dark:group-hover:text-zinc-100" />
+        )}
+      </div>
+      <p className="text-[13.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {project.description}
+      </p>
+      <div className="flex flex-wrap items-center gap-1.5 pt-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-500">
+        {project.tags.map((tag) => (
+          <span
+            key={tag}
+            className="rounded px-1.5 py-0.5 bg-zinc-100/80 dark:bg-zinc-900/90 text-zinc-600 dark:text-zinc-400"
+          >
+            {tag}
+          </span>
+        ))}
+        {project.private && (
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-zinc-500">
+            <LockKeyhole className="w-3 h-3" /> private
+          </span>
+        )}
+      </div>
+      {!compact && project.linkLabel && (
+        <span className="pt-0.5 text-xs text-zinc-500 dark:text-zinc-400 underline decoration-zinc-300 dark:decoration-zinc-700 decoration-dotted underline-offset-4 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors">
+          {project.linkLabel}
+        </span>
+      )}
+    </>
+  );
+
+  const className =
+    'group flex w-full flex-col gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 px-4 py-3.5 transition-all hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/70';
+
+  if (!project.href) {
+    return <div className={className}>{content}</div>;
+  }
+
   return (
-    <div className="flex flex-col w-full gap-y-3">
-      {projects.map((project) => {
-          const icon = getIconFromName(project.icon);
-          const content = (
-            <>
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  {icon}
-                  <h3 className="font-bold">{project.name}</h3>
-                </div>
-                {project.href && (
-                  <ExternalLink className="w-4 h-4 shrink-0 text-gray-400 transition-colors group-hover:text-black dark:group-hover:text-white" />
-                )}
-              </div>
-              <p className="text-sm leading-6 text-gray-600 dark:text-gray-400">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-500">
-                {project.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-                {project.private && (
-                  <span className="flex items-center gap-1">
-                    <LockKeyhole className="w-3 h-3" /> Private source
-                  </span>
-                )}
-              </div>
-              {project.linkLabel && (
-                <span className="text-xs font-medium text-gray-600 underline decoration-dotted underline-offset-4 dark:text-gray-400">
-                  {project.linkLabel}
-                </span>
-              )}
-            </>
-          );
+    <a
+      href={project.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {content}
+    </a>
+  );
+}
 
-          if (!project.href) {
-          return (
-            <div
-              key={project.name}
-              className="flex w-full flex-col gap-2 rounded-md border-2 border-zinc-100 px-3 py-3 dark:border-zinc-800"
-            >
-              {content}
-            </div>
-          );
-          }
+function ProofOfWorkList() {
+  const featured = projects.filter((p) => p.featured);
+  const more = projects.filter((p) => !p.featured);
 
-          return (
-            <a
-              key={project.name}
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex w-full flex-col gap-2 rounded-md border-2 border-zinc-100 px-3 py-3 transition-colors hover:border-zinc-200 hover:bg-gray-50 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/70"
-            >
-              {content}
-            </a>
-          );
-        })}
+  return (
+    <div className="flex flex-col w-full gap-y-5">
+      <div className="flex flex-col w-full gap-y-3">
+        {featured.map((project) => (
+          <ProjectCard key={project.name} project={project} />
+        ))}
+      </div>
+
+      {more.length > 0 && (
+        <div className="flex flex-col w-full gap-y-2.5 pt-1">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
+            Also shipped
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {more.map((project) => (
+              <ProjectCard key={project.name} project={project} compact />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
